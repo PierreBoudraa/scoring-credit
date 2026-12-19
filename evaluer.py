@@ -26,13 +26,11 @@ def finances(score, finance, part):
     return choisis
 
 
-def intervalle_ecart(a, b, van, finance, tirages=1000):
-    """Écart de rendement (en points) entre deux sélections : intervalle à 95 % en rééchantillonnant les prêts.
-    Les prêts sont regroupés en 2000 paquets tirés au hasard, ce qui donne le même résultat en bien plus rapide."""
-    rng = np.random.default_rng(0)
-    paquet = rng.integers(0, 2000, len(van))
-    s = [np.bincount(paquet, v, 2000) for v in (a * van * finance, a * finance, b * van * finance, b * finance)]
-    k = rng.integers(0, 2000, (tirages, 2000))
+def intervalle_ecart(a, b, van, finance, mois, tirages=5000):
+    """Écart de rendement (en points) entre deux sélections : intervalle à 95 % en rééchantillonnant les mois d'accord.
+    Les prêts d'un même mois subissent la même conjoncture : les tirer un par un donnerait un intervalle trop étroit."""
+    s = [np.bincount(mois, v, 13)[1:] for v in (a * van * finance, a * finance, b * van * finance, b * finance)]
+    k = np.random.default_rng(0).integers(0, 12, (tirages, 12))
     ga, fa, gb, fb = (x[k].sum(axis=1) for x in s)
     return [round(float(v), 2) for v in np.percentile((ga / fa - gb / fb) * 100, [2.5, 97.5])]
 
@@ -69,7 +67,8 @@ def main():
     selection = {nom: {"rendement_pct": round(float(np.average(van[c], weights=finance[c]) * 100), 2),
                        "gain_M$": round(float((van * finance)[c].sum() / 1e6), 1),
                        "taux_defaut": round(float(defaut[c].mean()), 4), "taux_moyen": round(float(test.taux[c].mean()), 2),
-                       "avantage_du_modele_ic95": intervalle_ecart(choix[PRINCIPALE], c, van, finance)}
+                       "avantage_du_modele_ic95": intervalle_ecart(choix[PRINCIPALE], c, van, finance,
+                                                                  test.mois_accord.dt.month.to_numpy())}
                  for nom, c in choix.items()}
     trimestre = test.mois_accord.dt.quarter.to_numpy()
     stabilite = {f"T{t}": {nom: round(float(np.average(van[c & (trimestre == t)], weights=finance[c & (trimestre == t)]) * 100), 2)

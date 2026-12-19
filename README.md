@@ -16,7 +16,7 @@ Test final sur les 283 173 prêts à 36 mois accordés en 2015 (3,6 milliards de
 | Au hasard | 1,27 % | 23,0 M$ |
 | Taux les plus élevés d'abord | 0,85 % | 15,4 M$ |
 
-La règle choisie rapporte 7,4 M$ de plus que les notes de LendingClub (écart de rendement entre 0,27 et 0,56 point, intervalle à 95 %).
+La règle choisie rapporte 7,4 M$ de plus que les notes de LendingClub (0,41 point de rendement, intervalle à 95 % : de 0,18 à 0,63 en rééchantillonnant les mois).
 
 Le rendement net est la valeur actuelle nette sur la durée du prêt, divisée par le capital prêté. Ce n'est pas un taux annuel.
 
@@ -25,7 +25,7 @@ Le rendement net est la valeur actuelle nette sur la durée du prêt, divisée p
 - **La règle choisie n'était pas la meilleure.** Classer par risque, avec le même modèle, a mieux marché en 2015. La règle avait été fixée sur 2014 et n'a pas été changée après coup.
 - **Le risque est sous-estimé** : 12,4 % de défauts prévus, 14,9 % constatés. Les prêts de 2015 ont été plus risqués que les précédents. L'ordre des emprunteurs reste bon dans les dix groupes de risque.
 - **Les notes de LendingClub classent un peu mieux les défauts** (AUC 0,679 contre 0,673). L'AUC mesure l'ordre des emprunteurs, pas l'argent gagné.
-- **L'avantage n'est pas constant** : il disparaît au 4e trimestre 2015 (1,48 % contre 1,51 %).
+- **L'avantage n'est pas constant** : il disparaît au 4e trimestre 2015 (1,48 % contre 1,51 %), et il est légèrement négatif en juin, novembre et décembre.
 - **Avec un coût de l'argent de 8 %, toutes les méthodes perdent de l'argent.**
 
 ## Méthode
@@ -48,6 +48,7 @@ Le rendement net est la valeur actuelle nette sur la durée du prêt, divisée p
 - Seuls les prêts acceptés par LendingClub sont connus. Le modèle ne dit rien des demandes refusées.
 - Le test porte sur une seule année.
 - La méthode a été choisie avec l'issue finale des prêts de 2014, qui n'était pas entièrement connue début 2015. Les taux de défaut et les marges par année avaient aussi été regardés en explorant les données, avant le test.
+- La part récupérée après un défaut est estimée sur les vieux prêts, avec des recouvrements dont certains ont pu arriver après 2015. L'effet est limité : avec une part de 0 à 20 % au lieu de 7 %, le rendement va de 2,25 % à 2,01 %.
 - Les dates des paiements sont reconstituées à partir des totaux de chaque prêt.
 - Le modèle n'a pas été audité pour les discriminations. C'est un projet pédagogique, pas un outil de décision.
 
