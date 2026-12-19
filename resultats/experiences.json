@@ -1,0 +1,101 @@
+{
+ "methodes": [
+  {
+   "modele": "Tout accepter",
+   "prets_appris": null,
+   "auc": 0.5,
+   "part_acceptee": 1.0,
+   "van_M$": 74.32,
+   "van_pct": 3.63
+  },
+  {
+   "modele": "Sous-grade LendingClub",
+   "prets_appris": null,
+   "auc": 0.6596
+  },
+  {
+   "modele": "Taux LendingClub",
+   "prets_appris": null,
+   "auc": 0.6577
+  },
+  {
+   "modele": "Prêts terminés seulement",
+   "prets_appris": 13592,
+   "auc": 0.6199,
+   "defaut_prevu": 0.1462,
+   "defaut_reel": 0.1373
+  },
+  {
+   "modele": "Issue finale des prêts en cours (utilise le futur)",
+   "prets_appris": 175426,
+   "auc": 0.6746,
+   "defaut_prevu": 0.1318,
+   "defaut_reel": 0.1373
+  },
+  {
+   "modele": "Régression logistique, prêts terminés",
+   "prets_appris": 13592,
+   "auc": 0.6107,
+   "defaut_prevu": 0.1554,
+   "defaut_reel": 0.1373
+  },
+  {
+   "modele": "Survie",
+   "prets_appris": 175426,
+   "auc": 0.6548,
+   "defaut_prevu": 0.1175,
+   "defaut_reel": 0.1373,
+   "part_acceptee": 0.9,
+   "van_M$": 73.5,
+   "van_pct": 3.91
+  },
+  {
+   "modele": "Survie, 600 tours",
+   "prets_appris": 175426,
+   "auc": 0.6547,
+   "defaut_prevu": 0.1175,
+   "defaut_reel": 0.1373,
+   "part_acceptee": 0.8843,
+   "van_M$": 73.27,
+   "van_pct": 3.97
+  },
+  {
+   "modele": "Survie, grands arbres",
+   "prets_appris": 175426,
+   "auc": 0.652,
+   "defaut_prevu": 0.1204,
+   "defaut_reel": 0.1373,
+   "part_acceptee": 0.8798,
+   "van_M$": 73.26,
+   "van_pct": 4.0
+  },
+  {
+   "modele": "Survie + taux LendingClub",
+   "prets_appris": 175426,
+   "auc": 0.6639,
+   "defaut_prevu": 0.1122,
+   "defaut_reel": 0.1373,
+   "part_acceptee": 0.9401,
+   "van_M$": 74.42,
+   "van_pct": 3.8
+  },
+  {
+   "modele": "Survie + taux, grands arbres",
+   "prets_appris": 175426,
+   "auc": 0.663,
+   "defaut_prevu": 0.1129,
+   "defaut_reel": 0.1373,
+   "part_acceptee": 0.9244,
+   "van_M$": 74.87,
+   "van_pct": 3.88
+  }
+ ],
+ "rendement_pct_moitie_du_budget": {
+  "Au hasard": 3.63,
+  "Meilleures notes LendingClub d'abord": 3.26,
+  "Taux les plus élevés d'abord": 4.08,
+  "Risque le plus faible (notre modèle)": 4.27,
+  "Profit attendu (notre modèle)": 5.09,
+  "Profit attendu (notre modèle + taux)": 5.07
+ }
+}
